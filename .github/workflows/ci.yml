@@ -18,6 +18,14 @@ on:
   workflow_dispatch:
 
 jobs:
+  test-usb-update-protocol:
+    name: Test USB update framing and CRC
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: targets/NXP/FRDM-MCXN236/scripts/build.sh --host-only
+
   build-riscv-polarfire:
     name: Build PolarFire SoC Icicle Kit (64-Bit RISC-V)
     runs-on: ubuntu-24.04

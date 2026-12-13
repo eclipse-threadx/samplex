@@ -86,6 +86,7 @@ Choose the target affected by your change. These commands run from the repositor
 | ------ | ----- | -------------- |
 | Microchip PolarFire SoC Icicle Kit (64-bit RISC-V) | `bash targets/Microchip/POLARFIRE_ICICLE_RENODE/scripts/build.sh --rebuild` | `python3 targets/Microchip/POLARFIRE_ICICLE_RENODE/scripts/test_renode.py --app lm75` and `--app threadx_demo` |
 | ST NUCLEO-F401RE (Cortex-M4) | `bash targets/STMicroelectronics/NUCLEO_F401RE/scripts/build.sh --rebuild` | `python3 targets/STMicroelectronics/NUCLEO_F401RE/scripts/test_renode.py` |
+| [NXP FRDM-MCXN236 (Cortex-M33)](targets/NXP/FRDM-MCXN236/README.md) | `targets/NXP/FRDM-MCXN236/scripts/build.sh` | Use `--host-only` for protocol tests. See the target README for hardware recovery tests. |
 | NXP MIMXRT1064-EVK (Cortex-M7) | `bash targets/NXP/MIMXRT1064-EVK/scripts/fetch_sdk.sh`, then `bash targets/NXP/MIMXRT1064-EVK/scripts/build.sh --demo all --rebuild` | `python3 targets/NXP/MIMXRT1064-EVK/scripts/test_renode.py --demo threadx_basic`, then repeat with `netx_echo` and `netx_trng_console --seed 12345` |
 
 The NXP fetch script downloads and checks pinned SDK and CMSIS archives. The three Renode test runners assert on the applications' behaviour, rather than just checking that an ELF was produced. The NUCLEO-F401RE and PolarFire targets build the same portable `apps/threadx_demo/main.c` for two architectures and run it in Renode on both. A change to that shared application or its BSP interfaces needs both runs.
@@ -100,6 +101,7 @@ The root [`ci.yml`](.github/workflows/ci.yml) workflow runs on pull requests to 
 
 | Jobs | What they check |
 | ---- | -------------- |
+| `test-usb-update-protocol` | Test USB update request validation and CRC on the host. |
 | `build-riscv-polarfire`, `test-polarfire-renode` | Build the PolarFire LM75 and shared ThreadX demo ELFs, then assert both under Renode. |
 | `build-arm-nucleo`, `test-nucleo-renode` | Build the NUCLEO-F401RE shared ThreadX demo and assert it under Renode. |
 | `build-arm-nxp`, `test-nxp-renode` | Fetch pinned NXP dependencies, build all three demos, then assert `threadx_basic`, `netx_echo`, and `netx_trng_console` under Renode. |
