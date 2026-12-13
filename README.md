@@ -18,6 +18,10 @@ This repository will contain up-to-date samples for several development boards t
 
 Among others, it hosts a restructured, self-contained version of the application available in the [iot-devkit](https://github.com/eclipse-threadx/iot-devkit) repository. That particular repository will eventually be archived.
 
+## USB firmware updates
+
+The [FRDM-MCXN236 sample](targets/NXP/FRDM-MCXN236/README.md) demonstrates signing a ThreadX image, installing it over USBX CDC-ACM, and reverting an unconfirmed update with MCUboot.
+
 ## Cloning this repository
 Eclipse ThreadX, Eclipse ThreadX NetX Duo, Eclipse ThreadX USBX, and Eclipse FileX are included as submodules.
 
