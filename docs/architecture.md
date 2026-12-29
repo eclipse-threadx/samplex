@@ -29,6 +29,8 @@ samplex/ (repository root)
 ├── targets/                        # [Framework] Supported BSP target boards
 │   ├── Microchip/
 │   │   └── POLARFIRE_ICICLE_RENODE/ # Board-specific BSP implementation & Renode target
+│   ├── NXP/
+│   │   └── MIMXRT1064-EVK/          # Board target & Renode demos
 │   └── STMicroelectronics/
 │       └── NUCLEO_F401RE/           # Board-specific BSP implementation & Renode target
 ├── bsp/                            # [Framework] Abstract BSP interface definitions
