@@ -36,8 +36,9 @@ Repository
 ├── bsp/         (Target-agnostic C interface contracts)
 ├── libs/        (Shared RTOS components: ThreadX, NetX Duo, FileX, USBX)
 └── targets/     (Independent board support implementations)
-       ├── STMicroelectronics/NUCLEO_F401RE/
-       └── Microchip/POLARFIRE_ICICLE_RENODE/
+       ├── Microchip/POLARFIRE_ICICLE_RENODE/
+       ├── NXP/MIMXRT1064-EVK/
+       └── STMicroelectronics/NUCLEO_F401RE/
 ```
 
 ---
@@ -79,7 +80,7 @@ The table below maps common embedded software components to their designated loc
 | **BSP Driver Implementation** | `targets/<Vendor>/<BOARD>/lib/bsp/src/` | Target developer (`bsp_board.c`, `bsp_led.c`, `bsp_console.c`, `bsp_memory.c`, `bsp_selftest.c`) |
 | **Target Specification Constants** | `targets/<Vendor>/<BOARD>/lib/bsp/include/board_config.h` | Target developer (declarative defines only) |
 | **Target Build Automation** | `targets/<Vendor>/<BOARD>/scripts/build.ps1` | Target developer (PowerShell automation template) |
-| **Portable Application Code** | `apps/<name>/` | Shared across targets (`apps/threadx_demo/` builds on every target) |
+| **Portable Application Code** | `apps/<name>/` | Shared across targets (`apps/threadx_demo/` builds on the NUCLEO-F401RE and PolarFire targets) |
 | **Board-Specific Application Code** | `targets/<Vendor>/<BOARD>/app/` | Target developer (start from this template's `app/main.c`) |
 | **Toolchain & Build Helpers** | `targets/<Vendor>/<BOARD>/cmake/` | Target developer (cross-compilation settings per target) |
 
